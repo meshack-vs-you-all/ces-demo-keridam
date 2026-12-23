@@ -36,13 +36,12 @@ export function Avatar({ index = 0, size = 48, className, ring = true }: { index
   const f = faces[index % faces.length]
   const clip = useId().replace(/:/g, '')
   const photo = PHOTOS.avatars.length ? PHOTOS.avatars[index % PHOTOS.avatars.length] : undefined
-  if (photo)
-    return <img src={photo} alt="" width={size} height={size} loading="lazy" decoding="async" className={cx('round shrink-0 rounded-full object-cover', ring && 'ring-[3px] ring-white/80', className)} style={{ width: size, height: size }} />
+  const [failed, setFailed] = useState(false)
+  if (photo && !failed)
+    return <img src={photo} alt="" width={size} height={size} loading="lazy" decoding="async" onError={() => setFailed(true)} className={cx('round shrink-0 rounded-full object-cover', ring && 'ring-[3px] ring-white/80', className)} style={{ width: size, height: size }} />
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} className={cx('round shrink-0 rounded-full', ring && 'ring-[3px] ring-white/80', className)} aria-hidden>
-      <clipPath id={clip}>
-        <circle cx="24" cy="24" r="24" />
-      </clipPath>
+      <clipPath id={clip}><circle cx="24" cy="24" r="24" /></clipPath>
       <g clipPath={`url(#${clip})`}>
         <rect width="48" height="48" fill={f.bg} />
         {f.style === 'curls' && <circle cx="24" cy="20" r="15" fill={f.hair} />}
@@ -50,12 +49,7 @@ export function Avatar({ index = 0, size = 48, className, ring = true }: { index
         <path d="M10 48c1-9 7-13 14-13s13 4 14 13z" fill={index % 2 ? '#3f4a3c' : '#5b4c42'} />
         <rect x="20" y="28" width="8" height="9" rx="3" fill={f.skin} />
         <ellipse cx="24" cy="22" rx="8.5" ry="10" fill={f.skin} />
-        {f.style === 'bun' && (
-          <>
-            <circle cx="24" cy="8" r="5" fill={f.hair} />
-            <path d="M15 21c0-7 4-10 9-10s9 3 9 10c-2-4-5-6-9-6s-7 2-9 6z" fill={f.hair} />
-          </>
-        )}
+        {f.style === 'bun' && (<><circle cx="24" cy="8" r="5" fill={f.hair} /><path d="M15 21c0-7 4-10 9-10s9 3 9 10c-2-4-5-6-9-6s-7 2-9 6z" fill={f.hair} /></>)}
         {f.style === 'short' && <path d="M15 20c0-7 4-10 9-10s9 3 9 10c-1-3-4-5-9-5s-8 2-9 5z" fill={f.hair} />}
         {f.style === 'bob' && <path d="M15.5 20c1-6 4-8 8.5-8s7.5 2 8.5 8c-3-3-6-4-8.5-4s-5.5 1-8.5 4z" fill={f.hair} />}
         <circle cx="21" cy="22" r="0.9" fill="#2c2420" />
@@ -134,53 +128,34 @@ export function HeroArt({ className }: { className?: string }) {
             <stop offset="1" stopColor="#4a3a2e" stopOpacity="0" />
           </radialGradient>
         </defs>
-
         <circle cx="300" cy="360" r="300" fill={`url(#${id('glow')})`} />
-
         <g opacity="0.92">
           <Leaf x={110} y={640} r={78} rot={-28} fill={`url(#${id('leaf')})`} />
           <Leaf x={500} y={620} r={70} rot={24} fill={`url(#${id('leaf')})`} />
           <Leaf x={190} y={700} r={60} rot={8} fill={`url(#${id('leaf')})`} />
           <Leaf x={430} y={706} r={56} rot={-10} fill={`url(#${id('leaf')})`} />
         </g>
-
         <ellipse cx="300" cy="742" rx="150" ry="16" fill={`url(#${id('floor')})`} />
-
         <g>
           <rect x="268" y="398" width="64" height="40" rx="6" fill="#efe9e1" opacity="0.55" />
           <rect x="262" y="392" width="76" height="12" rx="4" fill="#fff" opacity="0.55" />
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={i} x="266" y={410 + i * 7} width="68" height="2" rx="1" fill="#fff" opacity="0.6" />
-          ))}
+          {[0, 1, 2, 3].map((i) => (<rect key={i} x="266" y={410 + i * 7} width="68" height="2" rx="1" fill="#fff" opacity="0.6" />))}
           <path d="M268 436 h64 q48 10 54 56 v204 q0 40 -40 40 h-92 q-40 0 -40 -40 v-204 q6 -46 54 -56z" fill="#efe6dc" opacity="0.4" />
           <path d="M226 520 h148 v176 q0 32 -32 32 h-84 q-32 0 -32 -32z" fill={`url(#${id('serum')})`} />
           <ellipse cx="300" cy="520" rx="74" ry="6" fill="#f7d27c" />
           <rect x="252" y="560" width="96" height="104" rx="6" fill="#fbfaf7" opacity="0.92" />
-          <text x="300" y="594" textAnchor="middle" fontSize="15" fontWeight="600" letterSpacing="4" fill="#2c2825" fontFamily="Outfit, sans-serif">
-            DEWLAB
-          </text>
+          <text x="300" y="594" textAnchor="middle" fontSize="15" fontWeight="600" letterSpacing="4" fill="#2c2825" fontFamily="Outfit, sans-serif">DEWLAB</text>
           <rect x="270" y="606" width="60" height="2" fill="#2c2825" opacity="0.5" />
-          <text x="300" y="628" textAnchor="middle" fontSize="8" letterSpacing="1.5" fill="#675e57" fontFamily="Outfit, sans-serif">
-            CENTELLA 72%
-          </text>
-          <text x="300" y="646" textAnchor="middle" fontSize="7" letterSpacing="1" fill="#675e57" fontFamily="Outfit, sans-serif">
-            55 ML
-          </text>
+          <text x="300" y="628" textAnchor="middle" fontSize="8" letterSpacing="1.5" fill="#675e57" fontFamily="Outfit, sans-serif">CENTELLA 72%</text>
+          <text x="300" y="646" textAnchor="middle" fontSize="7" letterSpacing="1" fill="#675e57" fontFamily="Outfit, sans-serif">55 ML</text>
           <path d="M268 436 h64 q48 10 54 56 v204 q0 40 -40 40 h-92 q-40 0 -40 -40 v-204 q6 -46 54 -56z" fill={`url(#${id('glass')})`} />
           <path d="M268 436 h64 q48 10 54 56 v204 q0 40 -40 40 h-92 q-40 0 -40 -40 v-204 q6 -46 54 -56z" fill="none" stroke="#fff" strokeOpacity="0.75" strokeWidth="2" />
         </g>
       </svg>
-
       <div className="absolute left-1/2 top-[4%] h-[52%] w-[22%] -translate-x-1/2">
         <div className="h-full w-full origin-bottom animate-float">
           <svg viewBox="0 0 120 400" className="h-full w-full" preserveAspectRatio="xMidYMin meet">
-            <defs>
-              <linearGradient id={id('bulb')} x1="0" x2="1">
-                <stop offset="0" stopColor="#e9e4dd" />
-                <stop offset="0.3" stopColor="#ffffff" />
-                <stop offset="1" stopColor="#d7d0c7" />
-              </linearGradient>
-            </defs>
+            <defs><linearGradient id={id('bulb')} x1="0" x2="1"><stop offset="0" stopColor="#e9e4dd" /><stop offset="0.3" stopColor="#ffffff" /><stop offset="1" stopColor="#d7d0c7" /></linearGradient></defs>
             <rect x="38" y="8" width="44" height="86" rx="22" fill={`url(#${id('bulb')})`} />
             <rect x="26" y="88" width="68" height="62" rx="8" fill={`url(#${id('gold')})`} />
             <rect x="26" y="102" width="68" height="3" fill="#5a3c12" opacity="0.25" />
@@ -201,13 +176,8 @@ function Leaf({ x, y, r, rot, fill }: { x: number; y: number; r: number; rot: nu
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
       <path d={`M0 ${r * 0.2} q-${r * 0.05} ${r * 0.6} ${r * 0.02} ${r * 1.2}`} stroke="#6f8566" strokeWidth="4" fill="none" />
-      <path
-        d={`M0 ${r * 0.15} C ${-r * 0.3} ${-r * 0.1}, ${-r} ${-r * 0.1}, ${-r} ${-r * 0.55} C ${-r} ${-r * 1.05}, ${-r * 0.35} ${-r * 1.15}, 0 ${-r * 0.8} C ${r * 0.35} ${-r * 1.15}, ${r} ${-r * 1.05}, ${r} ${-r * 0.55} C ${r} ${-r * 0.1}, ${r * 0.3} ${-r * 0.1}, 0 ${r * 0.15} z`}
-        fill={fill}
-      />
-      {[-60, -30, 0, 30, 60].map((a) => (
-        <path key={a} d={`M0 ${r * 0.1} L ${Math.sin((a * Math.PI) / 180) * r * 0.8} ${-Math.cos((a * Math.PI) / 180) * r * 0.75}`} stroke="#e4ead9" strokeOpacity="0.45" strokeWidth="1.5" />
-      ))}
+      <path d={`M0 ${r * 0.15} C ${-r * 0.3} ${-r * 0.1}, ${-r} ${-r * 0.1}, ${-r} ${-r * 0.55} C ${-r} ${-r * 1.05}, ${-r * 0.35} ${-r * 1.15}, 0 ${-r * 0.8} C ${r * 0.35} ${-r * 1.15}, ${r} ${-r * 1.05}, ${r} ${-r * 0.55} C ${r} ${-r * 0.1}, ${r * 0.3} ${-r * 0.1}, 0 ${r * 0.15} z`} fill={fill} />
+      {[-60, -30, 0, 30, 60].map((a) => (<path key={a} d={`M0 ${r * 0.1} L ${Math.sin((a * Math.PI) / 180) * r * 0.8} ${-Math.cos((a * Math.PI) / 180) * r * 0.75}`} stroke="#e4ead9" strokeOpacity="0.45" strokeWidth="1.5" />))}
     </g>
   )
 }
