@@ -40,7 +40,7 @@ export function Contact() {
   return (
     <Container className="mt-12">
       <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div className="wall-calm on-dark rounded-panel p-8 text-white shadow-card sm:p-12">
             <p className="text-[14px] font-medium">Contact Us</p>
             <h1 className="mt-3 text-balance text-[40px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[52px]">{contact.title}</h1>
